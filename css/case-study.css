@@ -1359,3 +1359,18 @@ html.light-mode .next-up-title:hover {
   object-fit: contain !important;
   display: block;
 }
+
+.image-text-row .placeholder.inset-image {
+  background: #000 !important;
+  height: 870px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.image-text-row .placeholder.inset-image img {
+  width: 80% !important;
+  height: 80% !important;
+  object-fit: contain !important;
+}
