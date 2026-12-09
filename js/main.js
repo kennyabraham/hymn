@@ -49,3 +49,21 @@ if (muteToggle && vimeoPlayer) {
     isMuted = !isMuted;
   });
 }
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const media = document.querySelectorAll('.placeholder, .hero-inner');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('warp');
+      } else {
+        entry.target.classList.remove('warp');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  media.forEach(el => observer.observe(el));
+});
+</script>

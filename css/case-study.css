@@ -1343,3 +1343,15 @@ html.light-mode .next-up-title:hover {
   border: none;
   pointer-events: none;
 }
+
+/* Scroll warp – images and videos only */
+.placeholder,
+.hero-inner {
+  transition: transform 0.6s ease-out;
+  will-change: transform;
+}
+
+.placeholder.warp,
+.hero-inner.warp {
+  transform: perspective(800px) rotateX(4deg) scale(1.02);
+}
