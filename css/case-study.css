@@ -1344,13 +1344,14 @@ html.light-mode .next-up-title:hover {
   pointer-events: none;
 }
 
-/* Subtle scroll warp – media only */
+/* Stronger scroll warp – media only */
 .placeholder,
 .hero-inner {
-  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: center center;
 }
 
 .placeholder.is-inview,
 .hero-inner.is-inview {
-  transform: perspective(1000px) rotateX(3deg) scale(1.015);
+  transform: perspective(800px) rotateX(6deg) scale(1.03);
 }
