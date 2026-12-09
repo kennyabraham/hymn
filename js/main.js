@@ -50,7 +50,7 @@ if (muteToggle && vimeoPlayer) {
   });
 }
 
-<script>
+// ─── SCROLL WARP (media only) ─────────────
 document.addEventListener('DOMContentLoaded', () => {
   const media = document.querySelectorAll('.placeholder, .hero-inner');
 
@@ -66,4 +66,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
   media.forEach(el => observer.observe(el));
 });
-</script>
