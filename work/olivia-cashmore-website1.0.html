@@ -5,13 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Hymn - Olivia Cashmore Website Experience</title>
 
-  <script>
-    const saved = localStorage.getItem('colorMode');
-    const hour = new Date().getHours();
-    if (saved === 'light' || (!saved && hour >= 6 && hour < 16)) {
-      document.documentElement.classList.add('light-mode');
-    }
-  </script>
+<script src="/js/curtains.min.js"></script>
 
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/case-study.css">
@@ -261,13 +255,68 @@
   
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const media = document.querySelectorAll('.placeholder, .hero-inner');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      entry.target.classList.toggle('is-inview', entry.isIntersecting);
+  if (typeof Curtains === 'undefined') {
+    console.error('Curtains.js failed to load');
+    return;
+  }
+
+  const curtains = new Curtains({
+    container: document.body,
+    watchScroll: true,
+    pixelRatio: Math.min(1.5, window.devicePixelRatio)
+  });
+
+  const params = {
+    vertexShader: `
+      precision mediump float;
+      attribute vec3 aVertexPosition;
+      attribute vec2 aTextureCoord;
+      uniform mat4 uMVMatrix;
+      uniform mat4 uPMatrix;
+      varying vec2 vTextureCoord;
+      void main() {
+        gl_Position = uPMatrix * uMVMatrix * vec4(aVertexPosition, 1.0);
+        vTextureCoord = aTextureCoord;
+      }
+    `,
+    fragmentShader: `
+      precision mediump float;
+      varying vec2 vTextureCoord;
+      uniform sampler2D uSampler;
+      uniform float uScroll;
+      void main() {
+        vec2 uv = vTextureCoord;
+        // Wave distortion based on scroll
+        float wave = sin(uv.y * 12.0 + uScroll * 0.08) * 0.02;
+        float wave2 = cos(uv.x * 8.0 + uScroll * 0.05) * 0.01;
+        uv.x += wave;
+        uv.y += wave2;
+        gl_FragColor = texture2D(uSampler, uv);
+      }
+    `,
+    uniforms: {
+      scroll: { name: "uScroll", type: "1f", value: 0 }
+    }
+  };
+
+  const planes = [];
+
+  document.querySelectorAll('.placeholder, .hero-inner').forEach(el => {
+    try {
+      const plane = new Plane(curtains, el, params);
+      planes.push(plane);
+    } catch (e) {
+      console.warn('Plane failed', e);
+    }
+  });
+
+  curtains.onRender(() => {
+    planes.forEach(plane => {
+      if (plane.uniforms && plane.uniforms.scroll) {
+        plane.uniforms.scroll.value = curtains.scrollValues.y || 0;
+      }
     });
-  }, { threshold: 0.25 });
-  media.forEach(el => observer.observe(el));
+  });
 });
 </script>
 
