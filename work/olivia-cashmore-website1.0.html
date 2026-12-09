@@ -13,8 +13,6 @@
     }
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/curtainsjs@8.1.6/dist/curtains.min.js"></script>
-
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/case-study.css">
 </head>
@@ -261,58 +259,15 @@
 
   <script src="/js/main.js"></script>
   
-  <script>
+<script>
 document.addEventListener('DOMContentLoaded', () => {
-  const curtains = new Curtains({
-    container: "body",
-    watchScroll: true,
-    pixelRatio: Math.min(1.5, window.devicePixelRatio)
-  });
-
-  const params = {
-    vertexShader: `
-      precision mediump float;
-      attribute vec3 aVertexPosition;
-      attribute vec2 aTextureCoord;
-      uniform mat4 uMVMatrix;
-      uniform mat4 uPMatrix;
-      varying vec2 vTextureCoord;
-      void main() {
-        gl_Position = uPMatrix * uMVMatrix * vec4(aVertexPosition, 1.0);
-        vTextureCoord = aTextureCoord;
-      }
-    `,
-    fragmentShader: `
-      precision mediump float;
-      varying vec2 vTextureCoord;
-      uniform sampler2D uSampler;
-      uniform float uScroll;
-      void main() {
-        vec2 uv = vTextureCoord;
-        float wave = sin(uv.y * 8.0 + uScroll * 0.05) * 0.015;
-        uv.x += wave;
-        gl_FragColor = texture2D(uSampler, uv);
-      }
-    `,
-    uniforms: {
-      scroll: { name: "uScroll", type: "1f", value: 0 }
-    }
-  };
-
-  const planes = [];
-
-  document.querySelectorAll('.placeholder, .hero-inner').forEach(el => {
-    const plane = new Plane(curtains, el, params);
-    planes.push(plane);
-  });
-
-  curtains.onRender(() => {
-    planes.forEach(plane => {
-      if (plane.uniforms && plane.uniforms.scroll) {
-        plane.uniforms.scroll.value = curtains.scrollValues.y;
-      }
+  const media = document.querySelectorAll('.placeholder, .hero-inner');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('is-inview', entry.isIntersecting);
     });
-  });
+  }, { threshold: 0.25 });
+  media.forEach(el => observer.observe(el));
 });
 </script>
 
