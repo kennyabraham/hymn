@@ -253,17 +253,6 @@
 
   <script src="/js/main.js"></script>
   
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const media = document.querySelectorAll('.placeholder, .hero-inner');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      entry.target.classList.toggle('is-inview', entry.isIntersecting);
-    });
-  }, { threshold: 0.25 });
-  media.forEach(el => observer.observe(el));
-});
-</script>
 
 </body>
 </html>
